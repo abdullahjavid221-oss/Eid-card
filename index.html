@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: linear-gradient(135deg, #ffe6ee, #ffd6e0);
+}
+
+/* LOCK SCREEN */
+.lock {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ffe6ee;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.lock input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.lock button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    background: #ff8fab;
+    color: white;
+    cursor: pointer;
+}
+
+#error {
+    color: red;
+    margin-top: 10px;
+}
+
+/* APP */
+.app {
+    display: none;
+    width: 360px;
+    height: 640px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.header {
+    background: #ff8fab;
+    color: white;
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* CHAT */
+.chat {
+    height: 500px;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.bubble {
+    background: #f1f1f1;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 15px;
+    max-width: 75%;
+    font-size: 14px;
+    animation: fade 0.3s ease;
+}
+
+.typing {
+    font-size: 12px;
+    color: gray;
+    margin-left: 10px;
+}
+
+@keyframes fade {
+    from {opacity:0; transform: translateY(5px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* BUTTON */
+.run-btn {
+    position: absolute;
+    padding: 10px 18px;
+    background: #ff8fab;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+/* SHAKE */
+@keyframes shake {
+    0% {transform: translate(0,0);}
+    25% {transform: translate(3px,-3px);}
+    50% {transform: translate(-3px,3px);}
+    75% {transform: translate(3px,3px);}
+    100% {transform: translate(0,0);}
+}
+
+/* CARD */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-height: 80%;
+    overflow-y: auto;
+    transition: 0.4s;
+}
+
+.card.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.card p {
+    text-align: left;
+    line-height: 1.5;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOCK -->
+
+<div class="lock" id="lock">
+    <h2>Enter Code 💖</h2>
+    <input type="password" id="code" placeholder="Enter secret code">
+    <button onclick="unlock()">Unlock</button>
+    <p id="error"></p>
+</div>
+
+<!-- APP -->
+
+<div class="app" id="app">
+
+```
+<div class="header">💖 Popcorn / Bauni Dr 💖</div>
+
+<div class="chat" id="chat"></div>
+
+<button class="run-btn" id="btn">DON'T 😈</button>
+
+<div class="card" id="card">
+    <h3>🌙 Eid Mubarak 💖</h3>
+    <p id="wish"></p>
+</div>
+```
+
+</div>
+
+<script>
+/* PASSWORD */
+function unlock() {
+    let val = document.getElementById("code").value;
+
+    if (val === "2911") {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        startApp();
+    } else {
+        document.getElementById("error").innerText = "Wrong code 😈";
+    }
+}
+
+/* MAIN APP */
+function startApp() {
+
+const chat = document.getElementById("chat");
+const btn = document.getElementById("btn");
+const card = document.getElementById("card");
+const wish = document.getElementById("wish");
+
+let tries = 0;
+const MAX = 10;
+
+btn.style.left = "120px";
+btn.style.top = "500px";
+
+/* QUEUE CHAT SYSTEM */
+let queue = [];
+let busy = false;
+
+function send(text, delay = 700) {
+    queue.push({text, delay});
+    processQueue();
+}
+
+function processQueue() {
+    if (busy || queue.length === 0) return;
+
+    busy = true;
+
+    const {text, delay} = queue.shift();
+
+    const typing = document.createElement("div");
+    typing.className = "typing";
+    typing.innerText = "typing...";
+    chat.appendChild(typing);
+    chat.scrollTop = chat.scrollHeight;
+
+    setTimeout(() => {
+        typing.remove();
+
+        const msg = document.createElement("div");
+        msg.className = "bubble";
+        msg.innerText = text;
+        chat.appendChild(msg);
+
+        chat.scrollTop = chat.scrollHeight;
+
+        busy = false;
+        processQueue();
+
+    }, delay);
+}
+
+/* INTRO */
+["Oye Popcorn 😤",
+ "Listen carefully for once",
+ "DON'T click that button 😈"]
+.forEach((t,i)=> setTimeout(()=>send(t), 800+i*900));
+
+/* TEASING */
+const roast = [
+"Attempt 1… already ignoring me 😐",
+"You really thought it'll be easy? 😏",
+"Bauni Dr stop chasing me 😭",
+"I said DON'T 😤",
+"This is getting embarrassing now 💀",
+"Relax… it's just a button 😭",
+"You're actually sweating now 😈",
+"Stubborn level MAX 😡",
+"Fine… you're VERY close 😤",
+"LAST WARNING ⚠️"
+];
+
+/* MOVE BUTTON */
+btn.addEventListener("mouseover", () => {
+    if (tries < MAX) {
+
+        let x = Math.random() * (300 - btn.offsetWidth);
+        let y = Math.random() * (550 - btn.offsetHeight);
+
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+
+        btn.style.transform = `rotate(${Math.random()*40-20}deg) scale(${1 + tries*0.02})`;
+
+        send(roast[tries]);
+        tries++;
+
+        if (tries === MAX) {
+            btn.style.animation = "shake 0.3s infinite";
+            btn.innerText = "ok click it 🙄";
+        }
+    }
+});
+
+/* CLICK */
+btn.addEventListener("click", () => {
+
+    if (tries < MAX) return;
+
+    if (!confirm("Are uh sure uh want to continue 😈")) {
+        send("Still scared? 😏");
+        send("Click properly this time 😤");
+        return;
+    }
+
+    send("…",300);
+    send("Wait… you actually did it 😳",900);
+    send("You are impossible 😤💖",900);
+
+    setTimeout(()=> card.classList.add("show"), 2500);
+
+    const finalMessage = `
+Eid Mubarak Reeeboooooo❤️❤️ <br><br>
+
+To the person who randomly came into my life and became my most favorite person ever ❤️🫶. My one and only bestie who understands me the most and deals with all my insecurities 🫠🥹, and instead of being rude, always listens to me and is always there for me whenever I feel heavy 🥹❤️.<br><br>
+
+Really, really, really blessed to have such a person in my life who truly believes in me and trusts me, who made me feel that I am important ❤️🥹🫠.<br><br>
+
+I love to annoy her and she never gets angry 🥹😂. I can never, ever, ever pay her back for the happiness she brought into my life 🥺.<br><br>
+
+Hamesha aise hi rahiye ga with or without me (waise to main kahin jaunga hi nahi, par agar fish ho gaya to kuch keh nahi sakta 😂😂).<br><br>
+
+Log kehte uni me saanp milte, but I have got the most precious person of my life 🥹😌.<br><br>
+
+Always want to see uh the happiest person ever, bestie ❤️. Uh are not an ordinary person, uh are as rare as sapphire 🫠😭🥹❤️.<br><br>
+
+Mujhe kabhi kabhi hota hai itne precious log mere bestie kaise ban gaye 😭🥹.<br><br>
+
+I am really blessed 😭🥹, bas isi liye reassurance mangta hoon coz don’t wanna lose ughhh 😭🫠.<br><br>
+
+Bohat kuch kehna chahta hun par msg already bohat zyada lamba ho gaya 😂😂.<br><br>
+
+Khair aap ko kehne ki zarurat nahi, uh know what uh are to me 😌🤓.<br><br>
+
+Eid Mubarak baune drr❤️😂 <br>
+Hamesha khushh raheenn. <br>
+Or meri eidi 🤓😂
+`;
+
+    setTimeout(()=> {
+        wish.innerHTML = finalMessage;
+    }, 3000);
+
+    btn.style.display = "none";
+});
+}
+</script>
+
+</body>
+</html>
